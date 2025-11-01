@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Chiffrement César</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Message</label>
+        <textarea name="message" class="form-control" rows="3">{{ message }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label>Décalage</label>
+        <input type="number" name="shift" class="form-control" value="{{ shift }}">
+    </div>
+    <button type="submit" name="action" value="encrypt" class="btn btn-success">Chiffrer</button>
+    <button type="submit" name="action" value="decrypt" class="btn btn-secondary">Déchiffrer</button>
+</form>
+
+{% if result %}
+<hr>
+<h4>Résultat :</h4>
+<pre class="bg-light p-3">{{ result }}</pre>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger mt-3">{{ error }}</div>
+{% endif %}
+{% endblock %}

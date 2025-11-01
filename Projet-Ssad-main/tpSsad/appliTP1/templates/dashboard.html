@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Bienvenue, {{ user.username }}</h1>
+<div class="grid">
+    <a href="/encrypt/" class="card">🔐 Chiffrement / Déchiffrement</a>
+    <a href="/attacks/" class="card">⚔️ Attaques & Mots de passe</a>
+    <a href="/attacksSolutions/"  class="card">⚔️ Solution contre attaque</a>
+    <a href="/stego/" class="card">🖼️ Stéganographie</a>
+    <a href="/modelisation/" class="card">📊 Rapport</a>
+</div>
+{% endblock %}

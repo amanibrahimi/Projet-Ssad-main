@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">🔐 Chiffrement de message</h2>
+
+  <form method="post" class="card p-4 shadow-sm">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="id_to_user" class="form-label">Destinataire</label>
+      {{ form.to_user }}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_algorithm" class="form-label">Algorithme</label>
+      {{ form.algorithm }}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_plaintext" class="form-label">Message à chiffrer</label>
+      {{ form.plaintext }}
+    </div>
+
+    <!-- 🧩 Options dynamiques selon l'algorithme -->
+    <div id="caesar-options" class="mb-3" style="display:none;">
+      <label for="id_shift" class="form-label">Décalage (Caesar)</label>
+      {{ form.shift }}
+    </div>
+
+    <div id="affine-options" class="mb-3" style="display:none;">
+      <label for="id_a" class="form-label">Clé A (Affine)</label>
+      {{ form.a }}
+      <label for="id_b" class="form-label mt-2">Clé B (Affine)</label>
+      {{ form.b }}
+    </div>
+
+    <div id="playfair-options" class="mb-3" style="display:none;">
+      <label for="id_playfair_key" class="form-label">Clé (Playfair)</label>
+      {{ form.playfair_key }}
+    </div>
+
+    <div id="hill-options" class="mb-3" style="display:none;">
+      <label for="id_hill_matrix" class="form-label">Matrice (Hill)</label>
+      {{ form.hill_matrix }}
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">🔒 Chiffrer</button>
+  </form>
+
+  {% if result %}
+  <div class="alert alert-success mt-4 text-center">
+    <strong>Résultat du chiffrement :</strong><br>{{ result }}
+  </div>
+  {% endif %}
+
+  {% for message in messages %}
+  <div class="alert alert-danger mt-3">{{ message }}</div>
+  {% endfor %}
+</div>
+
+<script>
+  // ✅ Gestion dynamique des champs selon l’algorithme choisi
+  const algoSelect = document.getElementById('id_algorithm');
+  const sections = {
+    caesar: document.getElementById('caesar-options'),
+    affine: document.getElementById('affine-options'),
+    playfair: document.getElementById('playfair-options'),
+    hill: document.getElementById('hill-options')
+  };
+
+  function toggleOptions() {
+    Object.values(sections).forEach(s => s.style.display = 'none');
+    const selected = algoSelect.value;
+    if (sections[selected]) sections[selected].style.display = 'block';
+  }
+
+  algoSelect.addEventListener('change', toggleOptions);
+  document.addEventListener('DOMContentLoaded', toggleOptions);
+</script>
+{% endblock %}

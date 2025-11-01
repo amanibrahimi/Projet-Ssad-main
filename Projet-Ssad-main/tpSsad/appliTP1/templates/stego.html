@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Stéganographie{% endblock %}
+{% block content %}
+<h2>Stéganographie (texte dans image)</h2>
+<div class="card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Message secret :</label>
+        <textarea name="secret" rows="3"></textarea>
+        <label>Image porteuse :</label>
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit" name="action" value="embed" class="btn">Intégrer le message</button>
+    </form>
+</div>
+<div class="card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Image à analyser :</label>
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit" name="action" value="extract" class="btn secondary">Extraire le message</button>
+    </form>
+</div>
+{% if result %}
+<div class="result">
+    <h3>Résultat :</h3>
+    <p>{{ result }}</p>
+</div>
+{% endif %}
+{% endblock %}

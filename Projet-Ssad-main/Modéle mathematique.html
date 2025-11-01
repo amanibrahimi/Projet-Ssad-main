@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modèlisation du probléme de sécurite</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --yellow-color: #f1c40f;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--yellow-color), var(--accent-color));
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            color: var(--dark-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 12px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .analogy {
+            background-color: #e8f4fc;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .analogy-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+        
+        .variables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .variable-card {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .variable-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .variable-name {
+            font-weight: bold;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .constraints-list, .functions-list {
+            margin-left: 10px;
+        }
+        
+        .constraint, .function {
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .math {
+            font-family: "Cambria Math", serif;
+            font-size: 1.1rem;
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            border-left: 3px solid var(--dark-color);
+        }
+        
+        .example {
+            background-color: #e8f4f8;
+            border: 2px dashed var(--primary-color);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .simplified {
+            background-color: #f0f7fd;
+            border: 2px solid #d1e7f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .objective {
+            background-color: #e8f6ef;
+            border-left: 5px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .human-explanation {
+            background-color: #fff9e6;
+            border-left: 5px solid var(--yellow-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .security-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .pillar {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .pillar:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pillar.integrity {
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .pillar.confidentiality {
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .pillar.availability {
+            border-top: 5px solid var(--yellow-color);
+        }
+        
+        .pillar-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .pillar.integrity .pillar-icon {
+            color: var(--secondary-color);
+        }
+        
+        .pillar.confidentiality .pillar-icon {
+            color: var(--primary-color);
+        }
+        
+        .pillar.availability .pillar-icon {
+            color: var(--yellow-color);
+        }
+        
+        .visual-model {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .flow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 20px;
+            margin: 10px;
+            background: var(--light-color);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .flow-step::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+        
+        .flow-step:last-child::after {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .variables-grid, .security-pillars {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-diagram {
+                flex-direction: column;
+            }
+            
+            .flow-step::after {
+                right: 50%;
+                top: auto;
+                bottom: -20px;
+                transform: translateX(50%) rotate(90deg);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modèlisation du problème de sécurité</h1>
+        </header>
+        
+        <section class="section">
+            <h2><i class="fas fa-lightbulb"></i> L'objectif de la sécurité</h2>
+            <p>Imaginez que vous souhaitiez envoyer un message important à un ami. Vous avez trois objectifs :</p>
+            
+            <div class="security-pillars">
+                <div class="pillar integrity">
+                    <div class="pillar-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Intégrité</h3>
+                    <p>Votre ami devrait recevoir exactement ce que vous lui avez envoyé, sans aucune modification.</p>
+                </div>
+                
+                <div class="pillar confidentiality">
+                    <div class="pillar-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Confidentialité</h3>
+                    <p>Personne d’autre ne devrait pouvoir lire votre message pendant qu’il est envoyé.</p>
+                </div>
+                
+                <div class="pillar availability">
+                    <div class="pillar-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Disponibilité</h3>
+                    <p>Votre message doit parvenir à votre ami sans interruption. </p>
+                </div>
+            </div>
+            
+            <div class="human-explanation">
+                <p>Ce modèle mathématique représente comment s'assurer que vos messages arrivent à bon port, intacts, et sans avoir été lus par des personnes non autorisées. C'est le principe derrière le chiffrement que vous utilisez tous les jours dans vos applications de messagerie !</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-cogs"></i> Variables de décision</h2>
+            
+            <div class="variables-grid">
+                <div class="variable-card">
+                    <span class="variable-name">m: Message original  (m ∈ ℳ)</span>
+                    Ce que vous voulez vraiment dire - comme le texte de votre lettre.
+                </div>
+                <div class="variable-card">
+                    <span class="variable-name">m' : Message transmis (m' ∈ ℳ')</span>
+                    Ce qui voyage réellement - comme votre lettre mise dans une enveloppe.
+                </div>
+                <div class="variable-card">
+                    <span class="variable-name">k : Clé de sécurité (k ∈ 𝒦) </span>
+                    Votre secret partagé - comme un code entre vous et votre ami.
+                </div>
+                <div class="variable-card">
+                    <span class="variable-name">c : Message chiffré</span>
+                    Votre message transformé - comme une lettre écrite en code secret.
+                </div>
+                <div class="variable-card">
+                    <span class="variable-name">v : Vérification</span>
+                    La preuve que rien n'a changé - comme un sceau sur l'enveloppe
+                </div>
+				<div class="variable-card">
+                    <span class="variable-name">Intégrité ∈ {0, 1} </span>
+                    1 si message non modifié , 0 sinon.
+                </div>
+				<div class="variable-card">
+                    <span class="variable-name">Confidentialité ∈ {0, 1}</span>
+                    1 si message non lu , 0 sinon.
+                </div>
+				<div class="variable-card">
+                    <span class="variable-name">Disponibilité ∈ {0, 1} </span>
+                    1 si message non interrompu , 0 sinon.
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-road"></i> Le Parcours de Votre Message</h2>
+            
+            <div class="visual-model">
+                <h3>Comment votre message voyage en sécurité</h3>
+                
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <i class="fas fa-edit fa-2x" style="color: var(--primary-color);"></i>
+                        <h4>Message Original</h4>
+                        <p>Vous écrivez votre texte</p>
+                    </div>
+                    <div class="flow-step">
+                        <i class="fas fa-lock fa-2x" style="color: var(--secondary-color);"></i>
+                        <h4>Chiffrement</h4>
+                        <p>Vous le transformez avec votre clé secrète</p>
+                    </div>
+                    <div class="flow-step">
+                        <i class="fas fa-paper-plane fa-2x" style="color: var(--accent-color);"></i>
+                        <h4>Transmission</h4>
+                        <p>Vous envoyez le message protégé</p>
+                    </div>
+                    <div class="flow-step">
+                        <i class="fas fa-unlock fa-2x" style="color: var(--yellow-color);"></i>
+                        <h4>Déchiffrement</h4>
+                        <p>Votre ami le transforme avec la même clé</p>
+                    </div>
+                    <div class="flow-step">
+                        <i class="fas fa-check-circle fa-2x" style="color: var(--secondary-color);"></i>
+                        <h4>Vérification</h4>
+                        <p>On s'assure que tout est intact</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="human-explanation">
+                <h3><i class="fas fa-hand-point-right"></i> Ce qui se passe vraiment :</h3>
+                <p>Quand vous envoyez un message ou un email chiffré, votre application suit exactement ce processus : elle prend votre texte, le transforme avec une clé mathématique, l'envoie, et le destinataire utilise la même clé pour le retransformer en texte lisible.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-tasks"></i> Contraintes du Modèle</h2>
+            
+            <div class="constraints-list">
+                <div class="constraint">
+                    <h3><i class="fas fa-fingerprint"></i> Règle d'Intégrité</h3>
+                    <p>Si le code de vérification correspond, alors le message n'a pas été altéré</p>
+                    <div class="math">
+                        Si h(m, k) = v alors intégrité = 1<br>
+                        Sinon intégrité = 0
+                    </div>
+                    <p><strong>Exemple :</strong> Si le sceau sur l'enveloppe est intact, alors votre lettre n'a pas été ouverte.</p>
+                </div>
+                
+                <div class="constraint">
+                    <h3><i class="fas fa-user-secret"></i> Règle de Confidentialité</h3>
+                    <p>Si l'information qui a fuité est très faible, alors la confidentialité est préservée</p>
+                    <div class="math">
+                        Si I(m; m') ≤ ε alors confidentialité = 1<br>
+                        Sinon confidentialité = 0
+                    </div>
+                    <p><strong>Exemple :</strong> Si un espion qui intercepte votre message n'apprend presque rien de son contenu, alors il est bien protégé.</p>
+                </div>
+                
+                <div class="constraint">
+                    <h3><i class="fas fa-clock"></i> Règle de Disponibilité</h3>
+                    <p>Si le message reçu peut être transformé en message original, alors il est disponible</p>
+                    <div class="math">
+                        Si f(m') = m alors disponibilité = 1<br>
+                        Sinon disponibilité = 0
+                    </div>
+                    <p><strong>Exemple :</strong> Si votre ami peut lire votre message, alors il l'a bien reçu.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-bullseye"></i> L'Objectif à Atteindre</h2>
+            
+            <div class="objective">
+                <h3><i class="fas fa-chart-line"></i> Notre but : maximiser la sécurité</h3>
+                <div class="math">
+                    max Z = α ⋅ intégrité + β ⋅ confidentialité + γ ⋅ disponibilité<br>
+                    avec α + β + γ = 1
+                </div>
+                
+                <p> Nous voulons le meilleur équilibre possible entre ces trois aspects de la sécurité. Parfois, selon le contexte, nous pouvons accorder plus d'importance à l'un qu'aux autres.</p>
+                
+                <div class="human-explanation">
+                    <h4><i class="fas fa-balance-scale"></i> Exemples d'équilibre :</h4>
+                    <ul>
+                        <li>Pour un message militaire : <strong>confidentialité</strong> est prioritaire</li>
+                        <li>Pour une transaction bancaire : <strong>intégrité</strong> est essentielle</li>
+                        <li>Pour un système d'urgence : <strong>disponibilité</strong> est critique</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+</body>
+</html>

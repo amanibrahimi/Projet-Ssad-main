@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CryptoTool{% endblock %}</title>
+    
+    <style>
+        :root {
+            --bordeaux-fonce: #20004bff;
+            --bordeaux-clair: #1a228bff;
+            --beige: #f5e6cc;
+            --text: #2c2c2c;
+        }
+
+           body {
+                font-family: 'Segoe UI', sans-serif;
+                background: url("https://www.shutterstock.com/image-photo/cyber-security-online-data-protection-260nw-2466861831.jpg") 
+                no-repeat center center fixed;
+                background-size: cover;
+                color: var(--text);
+                margin: 0;
+      }
+
+        .navbar {
+            background: linear-gradient(90deg, var(--bordeaux-fonce), var(--bordeaux-clair));
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .navbar a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-top: 5px solid var(--bordeaux-clair);
+        }
+
+        .btn {
+            background: #0074D9; /* bleu moyen */
+            color: white;
+            padding: 0.6rem 1.1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.1s ease;
+        }
+
+        .btn.secondary {
+            background: var(--bordeaux-fonce);
+        }
+
+        .btn:hover {
+            background: var(--bordeaux-fonce);
+            transform: scale(1.03);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bordeaux-fonce);
+            color: #f9f9f9;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .result {
+            background: #dcd6ddff;
+            padding: 1rem;
+            border-left: 4px solid var(--bordeaux-clair);
+            border-radius: 6px;
+            color: #1a004bff;
+        }
+
+        /* Boutons navbar (dashboard / logout) */
+        .nav-right .nav-btn {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .nav-right .nav-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .alert {
+            background: #0f7688ff;
+            color: #23004bff;
+            padding: 0.7rem 1rem;
+            border-left: 4px solid #1c1a8bff;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" style="font-size:1.2rem; font-weight:bold;">SsadTool</a>
+        </div>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <a href="/" class="nav-btn">🏠 Dashboard</a>
+                <a href="/logout/" class="nav-btn">🚪 Déconnexion</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        © 2025 SsadTool | USTHB
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(a => setTimeout(() => a.remove(), 4000));
+        });
+    </script>
+</body>
+</html>
